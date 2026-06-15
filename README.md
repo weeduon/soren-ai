@@ -1,44 +1,61 @@
 # Soren AI
 
-Soren AI 是一套可私有部署的 AI 情感聊天产品骨架，包含网页版、管理后台、会员卡密、对话记录、图片/视频上传和 QQ OneBot 接入。
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](LICENSE)
+[![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04%20LTS-E95420.svg)](https://ubuntu.com/)
+[![Docker](https://img.shields.io/badge/Deploy-Docker%20Compose-2496ED.svg)](docker-compose.yml)
 
-## 已内置能力
+Soren AI is an open-source, self-hosted emotional companion chat platform. It includes a polished web chat experience, an admin console, activation-code memberships, conversation logging, media uploads, QQ bot integration through OneBot v11, and adapters for OpenAI-compatible model providers such as OpenAI, xAI Grok, and SiliconFlow.
 
-- 邮箱注册登录，注册后自动获得 3 天试用。
-- 卡密激活会员，支持月卡、季卡、年卡和自定义天数。
-- 管理后台可查看用户、对话、卡密和系统统计。
-- 支持 OpenAI、xAI Grok、硅基流动等 OpenAI-compatible Chat Completions 接口。
-- 内置角色：小奶狗、霸道总裁、温柔男、清冷学姐、元气少女、御姐、病娇恋人、知性心理咨询师。
-- Web 聊天支持上传图片和视频。图片会尽量传给多模态模型，视频会先作为附件上下文记录。
-- QQ OneBot v11 兼容入口，适合配合 NapCat、Lagrange 或其他 OneBot 网关。
-- Ubuntu 24.04 一键安装脚本，使用 Docker Compose 部署。
+> Responsible-use note: Soren AI is designed for consenting adults and lawful emotional companionship or fantasy role-play. It is not intended for minors, non-consensual scenarios, harassment, real-world harm, illegal transactions, privacy violations, or medical/legal/financial advice.
 
-## 部署
+## Features
 
-在 Ubuntu 24.04 服务器上，把项目上传到任意目录后执行：
+- Email registration and login.
+- Automatic 3-day free trial after registration.
+- Activation-code membership system for monthly, quarterly, yearly, and custom-duration plans.
+- Admin console for users, cards, conversations, and system statistics.
+- Built-in role presets such as Puppy Boyfriend, Dominant CEO, Gentle Man, Cool Senior Sister, Energetic Girl, Mature Sister, Intense Lover, and Reflective Counselor.
+- OpenAI-compatible model provider layer for OpenAI, xAI Grok, and SiliconFlow.
+- Web chat with image and video uploads.
+- Conversation persistence for compliance review and product operations.
+- QQ bot gateway through OneBot v11-compatible clients such as NapCat, Lagrange, or go-cqhttp-compatible bridges.
+- Docker Compose deployment for Ubuntu 24.04 LTS.
+- Cyberpunk-inspired dark UI.
 
-```bash
-sudo bash scripts/install-ubuntu.sh
+## Repository
+
+```text
+https://github.com/weeduon/soren-ai.git
 ```
 
-脚本会安装 Docker、复制项目到 `/opt/soren-ai`、生成 `.env`、构建并启动服务。
+## Quick Install On Ubuntu 24.04
 
-如果代码已经同步到 GitHub，可以在 Ubuntu 24.04 服务器上用这一条命令安装，把仓库地址替换成你的实际 GitHub 仓库：
+Run this command on a fresh Ubuntu 24.04 LTS x64 server:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/REPO/main/scripts/install-ubuntu.sh -o /tmp/soren-install.sh && sudo SOREN_REPO_URL=https://github.com/OWNER/REPO.git bash /tmp/soren-install.sh
+curl -fsSL https://raw.githubusercontent.com/weeduon/soren-ai/main/scripts/install-ubuntu.sh -o /tmp/soren-install.sh && sudo SOREN_REPO_URL=https://github.com/weeduon/soren-ai.git bash /tmp/soren-install.sh
 ```
 
-启动后访问：
+After installation, open:
 
-- 前台与管理后台：`http://服务器IP:8080`
-- API 健康检查：`http://服务器IP:4000/health`
+- Web app and admin console: `http://YOUR_SERVER_IP:8080`
+- API health check: `http://YOUR_SERVER_IP:4000/health`
 
-管理账号会在安装脚本输出中显示，默认邮箱是 `admin@soren.ai`。
+The installer prints the initial admin password. The default admin email is:
 
-## 配置模型
+```text
+admin@soren.ai
+```
 
-编辑 `/opt/soren-ai/.env`：
+## Manual Deployment
+
+```bash
+git clone https://github.com/weeduon/soren-ai.git
+cd soren-ai
+cp .env.example .env
+```
+
+Edit `.env` and set your secrets:
 
 ```bash
 OPENAI_API_KEY=sk-...
@@ -47,47 +64,95 @@ SILICONFLOW_API_KEY=sk-...
 DEFAULT_PROVIDER=openai
 ```
 
-然后重启：
+Then start the stack:
 
 ```bash
-cd /opt/soren-ai
-docker compose restart api
+docker compose up -d --build
 ```
 
-## 生成卡密
-
-登录管理后台，进入“卡密”，选择套餐和数量生成。用户在前台“会员”入口输入卡密即可激活。
-
-## QQ 机器人接入
-
-1. 使用 NapCat、Lagrange 或其他 OneBot v11 网关登录 QQ。
-2. 设置事件上报 URL：
-
-```text
-http://服务器IP:4000/api/qq/onebot
-```
-
-3. 请求头添加：
-
-```text
-x-soren-qq-secret: .env 中的 QQ_WEBHOOK_SECRET
-```
-
-4. 如果需要 Soren AI 主动调用 OneBot 发送消息，配置：
+Useful commands:
 
 ```bash
-QQ_ONEBOT_HTTP_URL=http://onebot网关地址:端口
-QQ_ONEBOT_ACCESS_TOKEN=你的 OneBot token
+docker compose logs -f
+docker compose restart
+docker compose down
 ```
 
-QQ 指令：
+## Configuration
 
-- `/帮助`
-- `/成年确认`
-- `/角色`
-- `/切换 小奶狗`
-- `/激活 SOREN-XXXX`
+Important environment variables:
 
-## 安全边界
+| Variable | Description |
+| --- | --- |
+| `APP_DOMAIN` | Public app URL. |
+| `DATABASE_URL` | PostgreSQL connection string used by the API. |
+| `JWT_SECRET` | Secret used to sign login sessions. |
+| `ADMIN_EMAIL` | Initial admin email. |
+| `ADMIN_PASSWORD` | Initial admin password. The install script generates one automatically. |
+| `OPENAI_API_KEY` | OpenAI API key. |
+| `GROK_API_KEY` | xAI Grok API key. |
+| `SILICONFLOW_API_KEY` | SiliconFlow API key. |
+| `QQ_WEBHOOK_SECRET` | Shared secret for OneBot event callbacks. |
+| `QQ_ONEBOT_HTTP_URL` | Optional OneBot HTTP API endpoint for proactive replies. |
+| `QQ_ONEBOT_ACCESS_TOKEN` | Optional OneBot HTTP access token. |
 
-Soren AI 支持成年人之间自愿、合法的情感和成人向幻想互动，但不会支持未成年人、非自愿、胁迫、违法交易、真实伤害等内容。不同模型供应商也可能有各自的内容政策，实际输出会受供应商接口约束。
+## QQ Bot Integration
+
+1. Log in with a OneBot v11-compatible gateway such as NapCat or Lagrange.
+2. Configure the event callback URL:
+
+```text
+http://YOUR_SERVER_IP:4000/api/qq/onebot
+```
+
+3. Add this request header:
+
+```text
+x-soren-qq-secret: YOUR_QQ_WEBHOOK_SECRET
+```
+
+4. Optional proactive send configuration:
+
+```bash
+QQ_ONEBOT_HTTP_URL=http://YOUR_ONEBOT_GATEWAY:PORT
+QQ_ONEBOT_ACCESS_TOKEN=YOUR_ONEBOT_TOKEN
+```
+
+Supported QQ commands:
+
+```text
+/帮助
+/成年确认
+/角色
+/切换 小奶狗
+/激活 SOREN-XXXX
+```
+
+## Open Source License
+
+Soren AI is released under the **GNU Affero General Public License v3.0 or later**.
+
+See:
+
+- [LICENSE](LICENSE)
+- [NOTICE](NOTICE)
+- [Open Source Certificate](OPEN_SOURCE_CERTIFICATE.md)
+
+Why AGPL-3.0-or-later? Soren AI is a networked application. AGPL keeps the project open when modified versions are offered as a hosted service.
+
+## Contributing
+
+Contributions are welcome. Please read:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [SECURITY.md](SECURITY.md)
+
+## Safety And Compliance
+
+Deployers are responsible for local laws, age-gating, content moderation, privacy notices, data retention policies, and model-provider policies. The default role prompts include boundaries for adult consent, legality, and harm prevention, but they do not replace operational compliance work.
+
+## Chinese Documentation
+
+中文说明见 [docs/README.zh-CN.md](docs/README.zh-CN.md).
+

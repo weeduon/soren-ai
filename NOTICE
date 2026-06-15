@@ -1,0 +1,20 @@
+Soren AI
+Copyright (C) 2026 Soren AI contributors
+
+This project is licensed under the GNU Affero General Public License
+version 3 or later. See LICENSE for the full license text.
+
+Repository:
+https://github.com/weeduon/soren-ai
+
+Soren AI integrates with external model providers and messaging gateways.
+Provider names such as OpenAI, ChatGPT, xAI, Grok, SiliconFlow, QQ,
+OneBot, NapCat, and Lagrange are trademarks or service marks of their
+respective owners. This project is not affiliated with or endorsed by
+those providers unless explicitly stated by them.
+
+The project includes default companion role prompts and operational
+guardrails. Deployers remain responsible for compliance with local law,
+platform rules, privacy obligations, data-retention policies, and model
+provider terms.
+
